@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaani Records | VyaparVaani</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <main class="records-page">
+        <header class="records-header">
+            <a href="/" class="records-back">← Back to Vaani</a>
+            <div class="records-brand">
+                <div class="onboarding-logo">V</div>
+                <div>
+                    <h1>Vaani Records</h1>
+                    <p>YOUR BUSINESS MEMORY</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="records-intro">
+            <span class="luxury-tag">BUSINESS ARCHIVE</span>
+            <h2>Every record, <span>in one place.</span></h2>
+            <p>Your saved sales, expenses, customer credit and inventory records.</p>
+        </section>
+
+        <section class="records-content">
+            <div class="records-toolbar">
+                <input type="search" id="recordSearch"
+                       placeholder="Search records...">
+
+                <select id="recordType">
+                    <option value="all">All records</option>
+                    <option value="sale">Sales</option>
+                    <option value="expense">Expenses</option>
+                    <option value="credit">Customer credit</option>
+                    <option value="inventory">Inventory</option>
+                </select>
+
+                <button onclick="window.print()">Print records</button>
+            </div>
+
+           
+<div id="recordsSummary" class="records-summary">
+    <div class="record-stat">
+        <span>Total transactions</span>
+        <strong>{{ transactions|length }}</strong>
+    </div>
+    <div class="record-stat">
+        <span>Customer credit entries</span>
+        <strong>{{ credits|length }}</strong>
+    </div>
+    <div class="record-stat">
+        <span>Products in inventory</span>
+        <strong>{{ products|length }}</strong>
+    </div>
+</div>
+
+<div id="recordsList" class="records-list">
+
+    {% for item in transactions %}
+    <article class="record-card"
+             data-type="{{ item.kind|lower }}"
+             data-search="{{ (item.description ~ ' ' ~ item.category ~ ' ' ~ item.amount)|lower }}">
+        <div>
+            <span class="record-category">{{ item.kind|title }}</span>
+            <h3>{{ item.description }}</h3>
+            <p>{{ item.category or 'General' }}</p>
+            <small>{{ item.created_at }}</small>
+        </div>
+        <strong>₹{{ "%.2f"|format(item.amount|float) }}</strong>
+    </article>
+    {% endfor %}
+
+    {% for item in credits %}
+    <article class="record-card"
+             data-type="credit"
+             data-search="{{ (item.customer ~ ' ' ~ item.action ~ ' ' ~ item.amount ~ ' ' ~ (item.note or ''))|lower }}">
+        <div>
+            <span class="record-category">Customer credit · {{ item.action|title }}</span>
+            <h3>{{ item.customer }}</h3>
+            <p>{{ item.note or 'No additional note' }}</p>
+            <small>{{ item.created_at }}</small>
+        </div>
+        <strong>₹{{ "%.2f"|format(item.amount|float) }}</strong>
+    </article>
+    {% endfor %}
+
+    {% for item in products %}
+    <article class="record-card"
+             data-type="inventory"
+             data-search="{{ (item.name ~ ' ' ~ item.quantity)|lower }}">
+        <div>
+            <span class="record-category">Current inventory</span>
+            <h3>{{ item.name }}</h3>
+            <p>Quantity: {{ item.quantity }} · Low-stock level: {{ item.low_stock }}</p>
+        </div>
+        <strong>₹{{ "%.2f"|format(item.unit_price|float) }}</strong>
+    </article>
+    {% endfor %}
+
+    {% if not transactions and not credits and not products %}
+    <div class="records-empty">
+        <h3>Your records will appear here.</h3>
+        <p>Save your first transaction with Vaani to start your business archive.</p>
+        <a href="/">Return to Vaani</a>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+const searchBox = document.getElementById("recordSearch");
+const typeFilter = document.getElementById("recordType");
+
+function filterRecords() {
+    const search = searchBox.value.toLowerCase().trim();
+    const type = typeFilter.value;
+
+    document.querySelectorAll(".record-card").forEach(card => {
+        const matchesSearch = card.dataset.search.includes(search);
+        const matchesType = type === "all" ||
+            card.dataset.type === type ||
+            (type === "sale" && card.dataset.type === "sale") ||
+            (type === "expense" && card.dataset.type === "expense");
+
+        card.hidden = !(matchesSearch && matchesType);
+    });
+}
+
+searchBox.addEventListener("input", filterRecords);
+typeFilter.addEventListener("change", filterRecords);
+</script>
+
+
+            <div id="recordsList" class="records-list"></div>
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,936 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VyaparVaani | Your Business, Just By Speaking</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- VAANI OWNER ONBOARDING -->
+<section id="onboardingScreen" class="onboarding-screen" hidden>
+
+    <div class="onboarding-brand">
+        <div class="onboarding-logo">V</div>
+        <div>
+            <h2>VyaparVaani</h2>
+            <span>INTELLIGENCE FOR EVERY BUSINESS</span>
+        </div>
+    </div>
+
+    <div class="onboarding-content">
+
+        <div class="onboarding-intro">
+            <span class="luxury-tag">YOUR BUSINESS JOURNEY STARTS HERE</span>
+
+            <h1>Every great business<br>
+                deserves a <span>voice.</span>
+            </h1>
+
+            <p>
+                Meet Vaani, your personal AI business companion.
+                Let's get to know you and your business before we begin.
+            </p>
+        </div>
+
+        <form id="ownerProfileForm" class="onboarding-card">
+
+            <div class="onboarding-card-heading">
+                <span>01 / BUSINESS IDENTITY</span>
+                <h2>Let's make this personal.</h2>
+                <p>Tell Vaani a little about your business.</p>
+            </div>
+
+            <label for="ownerName">YOUR NAME</label>
+            <input
+                type="text"
+                id="ownerName"
+                placeholder="e.g. Dhanush"
+                required
+            >
+
+            <label for="businessName">BUSINESS / SHOP NAME</label>
+            <input
+                type="text"
+                id="businessName"
+                placeholder="e.g. Sri Lakshmi Stores"
+                required
+            >
+
+            <label for="businessType">WHAT KIND OF BUSINESS DO YOU RUN?</label>
+            <select id="businessType" required>
+                <option value="">Select your business type</option>
+                <option value="Kirana / Grocery">Kirana / Grocery</option>
+                <option value="Retail Store">Retail Store</option>
+                <option value="Restaurant / Hotel">Restaurant / Hotel</option>
+                <option value="Clothing Store">Clothing Store</option>
+                <option value="Street Vendor">Street Vendor</option>
+                <option value="Home Business">Home Business</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="ownerLanguage">PREFERRED LANGUAGE</label>
+            <select id="ownerLanguage" required>
+                <option value="English">English</option>
+                <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+                <option value="Hindi">हिन्दी (Hindi)</option>
+            </select>
+
+            <button type="submit" class="onboarding-submit">
+                Create My Business Profile <span>→</span>
+            </button>
+
+            <p id="onboardingStatus" class="onboarding-status">
+                Your profile stays in your local business database.
+            </p>
+
+        </form>
+
+    </div>
+
+    <div class="onboarding-footer">
+        POWERED BY VAANI <span>✦</span> BUILT FOR YOUR BUSINESS
+    </div>
+
+</section>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">V</div>
+
+            <div class="brand-details">
+                <h2>VyaparVaani</h2>
+                <small>Your Business OS</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#voice" class="nav-link active">
+                <span class="nav-icon">✦</span>
+                <span>Command Centre</span>
+            </a>
+
+            <a href="#dashboard" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Business Overview</span>
+            </a>
+
+            <a href="#transactions" class="nav-link">
+                <span class="nav-icon">₹</span>
+                <span>Sales & Expenses</span>
+            </a>
+
+            <a href="#credit" class="nav-link">
+                <span class="nav-icon">♧</span>
+                <span>Udhaar Manager</span>
+            </a>
+
+            <a href="#inventory" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Inventory</span>
+            </a>
+
+            <a href="#reports" class="nav-link">
+                <span class="nav-icon">◷</span>
+                <span>Reports</span>
+            </a>
+            <a href="/records" class="nav-link">
+    <span>▤</span>
+    <span>Vaani Records</span>
+</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="connection-card">
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>Local storage active</strong>
+                    <small>Your business data is saved locally</small>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                VyaparVaani v1.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">YOUR BUSINESS. YOUR VOICE.</p>
+
+                <h1>Good to see you.</h1>
+
+                <p class="subtitle">
+                    Run your business smarter, one conversation at a time.
+                </p>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    Assistant ready
+                </div>
+
+                <div class="date-display" id="currentDate"></div>
+
+                <div class="vv-account" id="vvAccount">
+                    <button type="button" class="vv-account-toggle" id="vvAccountToggle"
+                            aria-haspopup="true" aria-expanded="false" aria-label="Open account menu">
+                        <span class="vv-avatar" id="vvAccountAvatar">V</span>
+                        <span class="vv-account-label">
+                            <strong id="vvOwnerName">My Account</strong>
+                            <small id="vvBusinessName">Business profile</small>
+                        </span>
+                        <span class="vv-chevron" aria-hidden="true">⌄</span>
+                    </button>
+
+                    <div class="vv-account-menu" id="vvAccountMenu" hidden>
+                        <div class="vv-account-heading">YOUR ACCOUNT</div>
+                        <div class="vv-account-info">
+                            <strong id="vvMenuBusinessName">Your business</strong>
+                            <small id="vvAccountEmail">Signed-in account</small>
+                        </div>
+                        <button type="button" class="vv-menu-action" id="vvEditProfile">Edit business profile</button>
+                        <button type="button" class="vv-menu-logout" id="vvLogout">Sign out <span>↗</span></button>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+     
+<!-- VAANI AI COMMAND CENTRE -->
+<section id="voice" class="panel voice-panel">
+
+    <div class="vaani-topbar">
+        <div>
+            <span class="vaani-overline">VYAPARVAANI INTELLIGENCE SYSTEM</span>
+            <h2>Your business has a <span>voice.</span></h2>
+            <p>Meet Vaani — your intelligent business companion.</p>
+        </div>
+
+        <div class="vaani-live-status">
+            <span class="status-dot"></span>
+            <span id="vaaniModeLabel">SYSTEM ONLINE</span>
+        </div>
+    </div>
+
+    <div class="vaani-command-layout">
+
+        <!-- AI CORE -->
+        <div class="vaani-core-panel">
+
+            <div class="vaani-core-header">
+                <span>01 / VAANI AI CORE</span>
+                <span class="vaani-core-indicator">● ACTIVE</span>
+            </div>
+
+            <div class="vaani-orb-stage">
+
+                <div class="vaani-orbit orbit-a"></div>
+                <div class="vaani-orbit orbit-b"></div>
+                <div class="vaani-orbit orbit-c"></div>
+
+                <div class="vaani-energy energy-a"></div>
+                <div class="vaani-energy energy-b"></div>
+
+                <div class="voice-orb" id="voiceOrb">
+                    <div class="orb-ring orb-ring-one"></div>
+                    <div class="orb-ring orb-ring-two"></div>
+
+                    <div class="orb-core">
+                        <span>✦</span>
+                    </div>
+
+                    <div class="orb-pulse"></div>
+                </div>
+
+                <div class="vaani-soundwave" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i><i></i>
+                </div>
+
+            </div>
+
+            <div class="vaani-core-caption">
+                <span class="vaani-ai-tag">YOUR AI COMPANION</span>
+                <h3>I'm listening.</h3>
+                <p>Tell me what happened in your business.</p>
+            </div>
+
+            <div class="vaani-language-control">
+                <label for="language">CONVERSATION LANGUAGE</label>
+
+                <select id="language">
+                    <option value="en-IN">English</option>
+                    <option value="hi-IN">हिन्दी</option>
+                    <option value="kn-IN">ಕನ್ನಡ</option>
+                </select>
+            </div>
+
+            <button type="button" id="listenBtn"
+                    class="primary-btn listen-button">
+                <span>◉</span> Start Speaking
+            </button>
+
+            <p id="voiceStatus" class="voice-status">
+                Ready when you are. Tap to talk.
+            </p>
+
+        </div>
+
+
+        <!-- CONVERSATION WORKSPACE -->
+        <div class="vaani-chat-panel">
+
+            <div class="vaani-chat-header">
+                <div class="vaani-chat-icon">✧</div>
+
+                <div>
+                    <span>02 / COMMAND INTERFACE</span>
+                    <h3>Talk to Vaani</h3>
+                    <p>Speak naturally or type your command.</p>
+                </div>
+            </div>
+
+            <div class="vaani-conversation-intro">
+                <div class="vaani-message-avatar">V</div>
+                <div class="vaani-message">
+                    <span>VAANI</span>
+                    <p>Hello! How can I help manage your business today?</p>
+                </div>
+            </div>
+
+            <div class="vaani-input-area">
+                <label for="voiceCommand">YOUR BUSINESS COMMAND</label>
+
+                <input
+                    type="text"
+                    id="voiceCommand"
+                    class="voice-input"
+                    placeholder="e.g. I sold goods worth 2500 rupees..."
+                >
+
+                <button type="button" id="understandBtn"
+                        class="secondary-btn">
+                    ✧ Understand Command
+                </button>
+            </div>
+
+            <div class="vaani-suggestions">
+                <div class="vaani-suggestions-heading">
+                    <span>QUICK COMMAND EXAMPLES</span>
+                    <span>TRY ONE</span>
+                </div>
+
+                <div class="command-examples">
+                    <div class="example-command">
+                        <span>↗</span> I sold 2500 rupees today
+                    </div>
+
+                    <div class="example-command">
+                        <span>↘</span> I spent 500 rupees on stock
+                    </div>
+
+                    <div class="example-command">
+                        <span>♧</span> Ramesh owes me 300 rupees
+                    </div>
+
+                    <div class="example-command">
+                        <span>✓</span> Ramesh paid back 100 rupees
+                    </div>
+                </div>
+            </div>
+
+            <div class="vaani-security-note">
+                <span>✦</span>
+                Vaani always asks before saving your records.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- VOICE TRANSACTION CONFIRMATION -->
+    <div id="voicePreview" class="voice-preview" hidden>
+
+        <div class="preview-heading">
+            <span>✧</span>
+            <div>
+                <h3>Vaani has understood your command</h3>
+                <p>Review your business activity before saving.</p>
+            </div>
+        </div>
+
+        <p id="previewMessage"></p>
+
+        <div id="voiceAmountGroup">
+            <label for="voiceAmount">Amount (₹)</label>
+            <input id="voiceAmount" type="number"
+                   min="0.01" step="0.01"
+                   placeholder="Enter amount">
+        </div>
+
+        <div id="voiceCustomerGroup">
+            <label for="voiceCustomer">Customer name</label>
+            <input id="voiceCustomer" type="text"
+       placeholder="Enter customer name">
+        </div>
+
+        <div id="voiceProductGroup" hidden>
+            <label for="voiceProduct">Product name</label>
+            <input id="voiceProduct" type="text"
+                   placeholder="Enter product name">
+
+            <label for="voiceQuantity">Quantity</label>
+            <input id="voiceQuantity" type="number"
+                   min="1" step="1"
+                   placeholder="Enter quantity">
+        </div>
+
+        <div id="voiceProductPriceGroup" hidden>
+            <label for="voiceProductPrice">Price per unit (₹)</label>
+            <input id="voiceProductPrice" type="number"
+                   min="0" step="0.01"
+                   placeholder="Enter unit price">
+        </div>
+
+        <div class="preview-actions">
+            <button type="button" id="confirmVoiceBtn"
+                    class="primary-btn">
+                Confirm and Save
+            </button>
+
+            <button type="button" id="cancelVoiceBtn"
+                    class="secondary-btn">
+                Cancel
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BUSINESS OVERVIEW -->
+<section id="dashboard" class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">BUSINESS PERFORMANCE</p>
+                    <h2 class="section-title">Today's Overview</h2>
+                </div>
+
+                <span class="live-label">
+                    <span class="status-dot"></span>
+                    Live data
+                </span>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card sales-card">
+
+                    <div class="stat-top">
+                        <span class="stat-icon">↗</span>
+                        <span class="stat-label">TODAY'S SALES</span>
+                    </div>
+
+                    <h2 id="todaySales">₹0</h2>
+
+                    <small>Total money earned today</small>
+
+                </div>
+
+
+                <div class="stat-card expense-card">
+
+                    <div class="stat-top">
+                        <span class="stat-icon">↘</span>
+                        <span class="stat-label">TODAY'S EXPENSES</span>
+                    </div>
+
+                    <h2 id="todayExpenses">₹0</h2>
+
+                    <small>Total money spent today</small>
+
+                </div>
+
+
+                <div class="stat-card profit-card">
+
+                    <div class="stat-top">
+                        <span class="stat-icon">◈</span>
+                        <span class="stat-label">ESTIMATED PROFIT</span>
+                    </div>
+
+                    <h2 id="todayProfit">₹0</h2>
+
+                    <small>Sales minus expenses</small>
+
+                </div>
+
+
+                <div class="stat-card credit-card">
+
+                    <div class="stat-top">
+                        <span class="stat-icon">♧</span>
+                        <span class="stat-label">PENDING UDHAAR</span>
+                    </div>
+
+                    <h2 id="pendingCredit">₹0</h2>
+
+                    <small>Money customers owe</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-info">
+
+                <div class="quick-info-item">
+                    <span>Products in inventory</span>
+                    <strong id="totalProducts">0</strong>
+                </div>
+
+                <div class="quick-info-item">
+                    <span>Low-stock products</span>
+                    <strong id="lowStockCount">0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SALES AND EXPENSES -->
+        <section id="transactions" class="panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">MONEY MANAGEMENT</p>
+                    <h2 class="section-title">Sales & Expenses</h2>
+                    <p class="subtitle">
+                        Record your daily business income and spending.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <!-- ADD SALE -->
+                <form id="saleForm" class="form-card">
+
+                    <div class="form-card-heading">
+                        <span class="form-icon sale-icon">↗</span>
+
+                        <div>
+                            <h3>Add Sale</h3>
+                            <p>Record money received from sales.</p>
+                        </div>
+                    </div>
+
+
+                    <label for="saleDescription">Description</label>
+
+                    <input
+                        id="saleDescription"
+                        required
+                        placeholder="Example: Grocery sales"
+                    >
+
+
+                    <label for="saleAmount">Amount (₹)</label>
+
+                    <input
+                        id="saleAmount"
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        required
+                        placeholder="Enter amount"
+                    >
+
+
+                    <button class="primary-btn" type="submit">
+                        Save Sale
+                    </button>
+
+                </form>
+
+
+
+                <!-- ADD EXPENSE -->
+                <form id="expenseForm" class="form-card">
+
+                    <div class="form-card-heading">
+                        <span class="form-icon expense-icon">↘</span>
+
+                        <div>
+                            <h3>Add Expense</h3>
+                            <p>Record money spent by your business.</p>
+                        </div>
+                    </div>
+
+
+                    <label for="expenseDescription">Description</label>
+
+                    <input
+                        id="expenseDescription"
+                        required
+                        placeholder="Example: Stock purchase"
+                    >
+
+
+                    <label for="expenseAmount">Amount (₹)</label>
+
+                    <input
+                        id="expenseAmount"
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        required
+                        placeholder="Enter amount"
+                    >
+
+
+                    <button class="primary-btn" type="submit">
+                        Save Expense
+                    </button>
+
+                </form>
+
+            </div>
+
+
+
+            <!-- RECENT TRANSACTIONS -->
+            <div class="table-section">
+
+                <div class="subheading-row">
+                    <h3 class="subheading">Recent Transactions</h3>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionList">
+                            <tr>
+                                <td colspan="4">Loading transactions...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- UDHAR MANAGER -->
+        <section id="credit" class="panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">CUSTOMER RELATIONSHIPS</p>
+                    <h2 class="section-title">Udhaar Manager</h2>
+
+                    <p class="subtitle">
+                        Keep track of customer dues and repayments.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <form id="creditForm" class="inline-form">
+
+                <input
+                    id="customerName"
+                    required
+                    placeholder="Customer name"
+                >
+
+
+                <select id="creditAction">
+
+                    <option value="given">
+                        Customer borrowed money
+                    </option>
+
+                    <option value="received">
+                        Customer repaid money
+                    </option>
+
+                </select>
+
+
+                <input
+                    id="creditAmount"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    required
+                    placeholder="Amount ₹"
+                >
+
+
+                <button class="primary-btn" type="submit">
+                    Save Entry
+                </button>
+
+            </form>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Pending Balance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="creditList">
+                        <tr>
+                            <td colspan="2">No customer records yet.</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- INVENTORY -->
+        <section id="inventory" class="panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">STOCK MANAGEMENT</p>
+                    <h2 class="section-title">Inventory</h2>
+
+                    <p class="subtitle">
+                        Monitor products, quantities and stock levels.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <form id="productForm" class="inline-form">
+
+                <input
+                    id="productName"
+                    required
+                    placeholder="Product name"
+                >
+
+
+                <input
+                    id="productQuantity"
+                    type="number"
+                    min="0"
+                    required
+                    placeholder="Quantity"
+                >
+
+
+                <input
+                    id="productPrice"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="Unit price ₹"
+                >
+
+
+                <button class="primary-btn" type="submit">
+                    Add Product
+                </button>
+
+            </form>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Unit Price</th>
+                            <th>Stock Status</th>
+                            <th>Update</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productList">
+                        <tr>
+                            <td colspan="5">No products added yet.</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- REPORTS -->
+        <section id="reports" class="panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">BUSINESS INSIGHTS</p>
+                    <h2 class="section-title">Reports</h2>
+
+                    <p class="subtitle">
+                        Refresh your business data to view the latest figures.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <button id="refreshBtn"
+                    class="secondary-btn"
+                    type="button">
+
+                ↻ Refresh Business Data
+
+            </button>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+
+            <p>
+                VyaparVaani
+                <span>— Every small business deserves a smart assistant.</span>
+            </p>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- OWNER PROFILE MODAL -->
+<div class="vv-modal" id="vvProfileModal" hidden>
+    <div class="vv-modal-backdrop" data-close-profile="true"></div>
+    <section class="vv-modal-card" role="dialog" aria-modal="true" aria-labelledby="vvProfileTitle">
+        <div class="vv-modal-topline">
+            <span class="vv-modal-kicker">ACCOUNT SETTINGS</span>
+            <button type="button" class="vv-modal-close" id="vvProfileClose" aria-label="Close profile">×</button>
+        </div>
+        <div class="vv-modal-heading">
+            <span class="vv-modal-emblem">V</span>
+            <div>
+                <h2 id="vvProfileTitle">Your business profile</h2>
+                <p>Keep your workspace personal and up to date.</p>
+            </div>
+        </div>
+        <form id="vvProfileForm" class="vv-profile-form">
+            <div class="vv-profile-grid">
+                <label>Owner name
+                    <input id="vvProfileOwner" name="owner_name" type="text" maxlength="80" required placeholder="Your name">
+                </label>
+                <label>Business name
+                    <input id="vvProfileBusiness" name="business_name" type="text" maxlength="100" required placeholder="Shop or business name">
+                </label>
+                <label>Business type
+                    <input id="vvProfileType" name="business_type" type="text" maxlength="80" required placeholder="e.g. Retail store">
+                </label>
+                <label>Preferred language
+                    <select id="vvProfileLanguage" name="preferred_language" required>
+                        <option value="English">English</option>
+                        <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+                        <option value="Hindi">हिन्दी (Hindi)</option>
+                    </select>
+                </label>
+            </div>
+            <p class="vv-profile-message" id="vvProfileMessage" role="status" aria-live="polite"></p>
+            <div class="vv-profile-actions">
+                <button type="button" class="vv-profile-cancel" id="vvProfileCancel">Cancel</button>
+                <button type="submit" class="vv-profile-save" id="vvProfileSave">Save profile <span>→</span></button>
+            </div>
+        </form>
+        <p class="vv-modal-footnote">Your account settings are saved to your local VyaparVaani database.</p>
+    </section>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

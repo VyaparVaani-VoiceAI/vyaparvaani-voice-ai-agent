@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0b0a">
+    <title>VyaparVaani | Account Access</title>
+    <style>
+        * { box-sizing: border-box; }
+        :root { color-scheme: dark; --gold: #dfbd72; --gold-bright: #f0d89d; }
+        body {
+            margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+            background: radial-gradient(circle at 12% 14%, rgba(150,107,46,.19), transparent 34%),
+                        radial-gradient(circle at 90% 88%, rgba(111,79,39,.16), transparent 32%), #090909;
+            color: #f5f0e5; font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+        .auth-shell { width: 100%; max-width: 440px; }
+        .auth-panel {
+            padding: clamp(26px, 6vw, 43px); background: linear-gradient(145deg, rgba(31,29,24,.98), rgba(13,13,12,.99));
+            border: 1px solid rgba(214,179,106,.38); border-radius: 22px;
+            box-shadow: 0 28px 90px rgba(0,0,0,.58), inset 0 1px rgba(255,255,255,.035);
+        }
+        .brand { text-align: center; color: var(--gold); font-size: 26px; font-weight: 900; letter-spacing: 3px; }
+        .brand span { color: #fff5dc; }
+        .tagline { text-align: center; color: #a99a79; font-size: 9px; letter-spacing: 2.2px; margin: 10px 0 36px; }
+        .access-mark { width: 48px; height: 48px; margin: 0 auto 17px; display: grid; place-items: center;
+            border: 1px solid rgba(214,179,106,.45); border-radius: 15px; color: #171108;
+            background: linear-gradient(145deg,#f0d89d,#aa8040); font-weight: 900; font-size: 21px; }
+        h1 { text-align: center; font-size: 23px; line-height: 1.25; margin: 0 0 8px; }
+        .subtitle { text-align: center; color: #a9a18f; font-size: 12px; line-height: 1.6; margin: 0 0 26px; }
+        label { display: block; color: #dfbd72; font-size: 10px; font-weight: 700; letter-spacing: 1.1px; margin: 18px 0 8px; }
+        input { width: 100%; min-height: 47px; padding: 13px 14px; background: #0c0c0b; color: white;
+            border: 1px solid #51452e; border-radius: 10px; outline: none; font: inherit; }
+        input:focus { border-color: #d5ad5c; box-shadow: 0 0 0 3px rgba(213,173,92,.10); }
+        .password-wrap { position: relative; }
+        .password-wrap input { padding-right: 72px; }
+        .show-password { position: absolute; right: 8px; top: 7px; min-height: 33px; width: auto; margin: 0; padding: 0 10px;
+            color: #d8bd83; background: transparent; border: 0; font-size: 10px; font-weight: 700; cursor: pointer; }
+        .submit-btn { width: 100%; min-height: 48px; margin-top: 25px; padding: 14px; background: linear-gradient(110deg,#a98238,#e6cb87);
+            border: 0; border-radius: 10px; color: #17130b; font-weight: 900; letter-spacing: .6px; cursor: pointer; transition: transform .2s, filter .2s; }
+        .submit-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+        .submit-btn:disabled { opacity: .65; cursor: wait; transform: none; }
+        .switch { text-align: center; color: #b7ad98; font-size: 12px; margin-top: 23px; }
+        a { color: #e2c37e; text-decoration: none; font-weight: 700; }
+        a:hover { text-decoration: underline; }
+        #message { min-height: 18px; margin-top: 14px; font-size: 11px; text-align: center; color: #e6cb87; }
+        #message.error { color: #ff9f9f; }
+        .footer { text-align: center; color: #766c58; font-size: 9px; letter-spacing: 1.2px; margin-top: 27px; }
+        @media (max-width: 420px) { body { padding: 14px; } .auth-panel { border-radius: 17px; } }
+    </style>
+</head>
+<body>
+<div class="auth-shell">
+    <main class="auth-panel">
+        <div class="brand">VYAPAR<span>VAANI</span></div>
+        <div class="tagline">YOUR BUSINESS, JUST BY SPEAKING</div>
+        <div class="access-mark">V</div>
+        <h1 id="heading">{{ 'Create Your Account' if mode == 'register' else 'Welcome Back' }}</h1>
+        <p class="subtitle" id="subtitle">{{ 'Start managing your business with your voice.' if mode == 'register' else 'Sign in to access your business workspace.' }}</p>
+
+        <form id="authForm" novalidate>
+            <label for="email">EMAIL ADDRESS</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="Enter your email" required maxlength="254">
+<label for="password">PASSWORD</label>
+
+<div class="password-wrap">
+    <input
+        type="password"
+        id="password"
+        name="password"
+        autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}"
+        placeholder="{{ 'Minimum 8 characters' if mode == 'register' else 'Enter your password' }}"
+        {% if mode == 'register' %}minlength="8"{% endif %}
+        required
+    >
+
+    <button
+        type="button"
+        class="show-password"
+        id="togglePassword"
+    >SHOW</button>
+</div>
+
+<button type="submit" class="submit-btn" id="submitBtn">
+    {{ 'CREATE ACCOUNT' if mode == 'register' else 'SIGN IN' }}
+</button>
+        </form>
+        <div id="message" role="status" aria-live="polite"></div>
+        <div class="switch">
+            {% if mode == 'register' %}
+                Already have an account? <a href="/login">Sign in</a>
+            {% else %}
+                New to VyaparVaani? <a href="/register">Create account</a>
+            {% endif %}
+        </div>
+    </main>
+    <div class="footer">SECURE BUSINESS ACCESS · VYAPARVAANI</div>
+</div>
+<script>
+const form = document.getElementById("authForm");
+const message = document.getElementById("message");
+const button = document.getElementById("submitBtn");
+const passwordInput = document.getElementById("password");
+const endpoint = {{ ('/register' if mode == 'register' else '/login') | tojson }};
+
+ document.getElementById("togglePassword")?.addEventListener("click", () => {
+    const show = passwordInput.type === "password";
+    passwordInput.type = show ? "text" : "password";
+    document.getElementById("togglePassword").textContent = show ? "HIDE" : "SHOW";
+});
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    message.classList.remove("error");
+
+    if (!form.reportValidity()) return;
+    button.disabled = true;
+    button.textContent = "PLEASE WAIT...";
+    message.textContent = "Connecting securely...";
+
+    try {
+        const response = await fetch(endpoint, {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+                email: document.getElementById("email").value.trim(),
+                password: passwordInput.value
+            })
+        });
+
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            throw new Error(result.message || result.error || `Request failed (${response.status}).`);
+        }
+        if (!result.success) throw new Error(result.message || "Unable to complete the request.");
+
+        message.textContent = result.message || "Success. Opening your workspace...";
+        window.location.replace(result.redirect || "/");
+    } catch (error) {
+        message.classList.add("error");
+        message.textContent = error.message || "Unable to connect. Check that VyaparVaani is running and try again.";
+        button.disabled = false;
+        button.textContent = {{ ('CREATE ACCOUNT' if mode == 'register' else 'SIGN IN') | tojson }};
+    }
+});
+</script>
+</body>
+</html>
