@@ -18,7 +18,9 @@ BASE_DIR = Path(__file__).resolve().parent
 INSTANCE_DIR = BASE_DIR / "instance"
 INSTANCE_DIR.mkdir(exist_ok=True)
 
-DB_PATH = INSTANCE_DIR / "vyaparvaani.db"
+DATA_DIR = Path(os.getenv("VYAPARVAANI_DATA_DIR", str(INSTANCE_DIR)))
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+DB_PATH = DATA_DIR / "vyaparvaani.db"
 def now():
     return datetime.now().astimezone().isoformat(timespec="seconds")
 # ---------------- AI CONFIGURATION ----------------

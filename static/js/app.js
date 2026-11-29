@@ -1196,12 +1196,28 @@ function bindAccountControls() {
     });
 }
 
+function speakStartupGreeting() {
+    if (window.__vaaniStartupGreetingPlayed) return;
+    window.__vaaniStartupGreetingPlayed = true;
+    const language = $("language")?.value || "en-IN";
+    const greetings = {
+        "en-IN": "Welcome to VyaparVaani! I am Vaani, your business assistant. How can I help you today?",
+        "hi-IN": "VyaparVaani में आपका स्वागत है! मैं वाणी हूँ, आपकी बिज़नेस सहायक। आज मैं आपकी क्या मदद कर सकती हूँ?",
+        "kn-IN": "VyaparVaaniಗೆ ಸ್ವಾಗತ! ನಾನು ವಾಣಿ, ನಿಮ್ಮ ವ್ಯವಹಾರದ ಸಹಾಯಕಿ. ಇಂದು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?"
+    };
+    const message = greetings[language] || greetings["en-IN"];
+    showVoiceStatus(message);
+    vaaniSpeak(message, language);
+}
 async function initializeVyaparVaani() {
     setCurrentDate();
     bindWorkspaceNavigation();
     bindAccountControls();
     await refreshAll();
     await loadAccountProfile(true);
+
+    // Vaani startup greeting
+    window.setTimeout(speakStartupGreeting, 900);
 
     const startingSection = window.location.hash.slice(1);
     if (startingSection && $(startingSection)) navigateToWorkspace(startingSection);

@@ -20,3 +20,4 @@ style_before_accounts.css
 *_backup_*.py
 *_backup_*.css
 *_backup_*.html
+.venv.zip
